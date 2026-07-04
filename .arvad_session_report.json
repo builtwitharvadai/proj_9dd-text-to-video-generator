@@ -1,0 +1,44 @@
+{
+  "files_created": [
+    ".env.example",
+    ".dockerignore",
+    "Dockerfile",
+    "docker-compose.yml",
+    "requirements.txt"
+  ],
+  "files_modified": [
+    ".gitignore",
+    "README.md"
+  ],
+  "decisions": [
+    {
+      "what": "Kept `arvad_task_files/` entry in .gitignore",
+      "why": "Preserves an existing tool-specific exclusion that predates this task; the spec explicitly listed environment/IDE/OS categories to include, not to remove other legitimate exclusions."
+    },
+    {
+      "what": "Included every environment variable from the spec in .env.example without real secrets",
+      "why": "Spec required non-sensitive template values plus per-variable comments; developers copy to .env locally."
+    },
+    {
+      "what": "Multi-stage Dockerfile with builder(python:3.11) + runtime(python:3.11-slim), non-root appuser UID 1000, curl-based /health HEALTHCHECK",
+      "why": "Directly implements the specified stage layout, security posture, and healthcheck contract."
+    },
+    {
+      "what": "Installed libpq5 and curl in the runtime stage",
+      "why": "psycopg2-binary requires libpq5 at runtime; curl is required by the specified HEALTHCHECK command."
+    },
+    {
+      "what": "docker-compose.yml uses version 3.8 with api, celery-worker, redis, db services on a bridge network and a named postgres-data volume",
+      "why": "Matches the exact service topology, networking, and volume configuration described in the specification."
+    },
+    {
+      "what": "Pinned every Python dependency to the exact version listed in the spec",
+      "why": "Reproducibility requirement stated explicitly in the code change description."
+    }
+  ],
+  "tools_used": [
+    "Read",
+    "Grep",
+    "Write"
+  ]
+}

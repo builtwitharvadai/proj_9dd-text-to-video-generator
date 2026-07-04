@@ -1,0 +1,105 @@
+# Version control
+.git/
+.gitignore
+.gitattributes
+
+# Documentation (kept out of build context to keep image small)
+README.md
+*.md
+docs/
+
+# Environment files - secrets must never end up in an image layer
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+venv/
+env/
+.venv/
+ENV/
+
+# Python bytecode and cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.py[cod]
+*$py.class
+
+# Test and coverage artifacts
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+nosetests.xml
+
+# Type-checker caches
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+
+# IDE / editor configuration
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Build / packaging artifacts
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+wheels/
+share/python-wheels/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Jupyter / notebooks
+.ipynb_checkpoints
+
+# Docker-related files that must not be shipped into the image
+Dockerfile
+Dockerfile.*
+docker-compose.yml
+docker-compose.*.yml
+.dockerignore
+
+# CI / CD configuration
+.github/
+.gitlab-ci.yml
+.circleci/
+
+# Tests (do not run tests inside the runtime image)
+tests/
+
+# Local logs and generated media
+logs/
+*.log
+media/
+uploads/
+generated/
+tmp/
+
+# Node artifacts if any subdirectory contains a frontend build
+node_modules/
+
+# Backup / editor swap files
+*.bak
+*.tmp
+*.orig
